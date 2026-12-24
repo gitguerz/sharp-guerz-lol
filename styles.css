@@ -163,3 +163,53 @@ h1, h2 { font-weight: 700; letter-spacing: -0.01em; } /* bold, clean headings fo
 .hero h1 { font-weight: 700; } /* same for the main headline */
 @media (max-width: 420px) { .logo { font-size: 1.2rem; white-space: nowrap; } .rating { font-size: 0.85rem; padding: 7px 14px; } } /* keep the shop name and rating pill on one line on small phones */
 @media (max-width: 420px) { .logo span { letter-spacing: 0.1em; font-size: 0.6rem; } .site-header .btn { padding: 10px 14px; font-size: 0.85rem; } } /* fit the longer shop name and the call button side by side on small phones */
+
+/* ===== Lookin' Sharp's own look: graphite, steel and the copper of the shop's round mirrors ===== */
+.sharp { --graphite: #1C1D21; --graphite-2: #27292F; --steel: #8D96A0; --fog: #EEF0F2; --copper: #B8733E; --copper-light: #E0A574; --wide: 'Unbounded', 'Space Grotesk', sans-serif; background: var(--fog); } /* graphite, steel, pale fog and mirror copper */
+.sharp .site-header, .sharp .prices, .sharp .visit { background-color: var(--graphite); } /* dark bands go graphite */
+.sharp h1, .sharp h2, .sharp .logo { font-family: var(--wide); font-weight: 800; letter-spacing: -0.03em; } /* wide, clean, precise lettering */
+.sharp .hero h1 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); line-height: 1.02; } /* headline */
+.sharp h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); color: var(--graphite); } /* section headings */
+.sharp .prices h2, .sharp .visit h2 { color: #fff; } /* white on graphite */
+.sharp .eyebrow { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--copper); } /* plain copper label */
+.sharp .eyebrow-light { color: var(--copper-light); } /* lighter copper on dark */
+.sharp .fact-label { text-transform: none; letter-spacing: 0; font-size: 0.9rem; color: var(--copper); } /* plain labels */
+.sharp .logo span { color: var(--copper-light); } /* copper line under the name */
+
+/* A taper line under the header: thin lines that get further apart, like a fade blending out */
+.sharp .flag-stripe { height: 10px; background: linear-gradient(90deg, var(--graphite) 0 30%, transparent 30%), repeating-linear-gradient(90deg, var(--copper) 0 2px, transparent 2px 6px); -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 100%); mask-image: linear-gradient(90deg, #000 40%, transparent 100%); background-color: var(--graphite); } /* solid on the left, fading out to the right */
+
+/* The services band fades like a taper: dense hairlines at the top that thin out */
+.sharp .prices { background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 7px); -webkit-mask-image: none; } /* fine hairline texture */
+.sharp .prices { position: relative; } /* holds the fade overlay */
+.sharp .prices::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 0%, var(--graphite) 70%); pointer-events: none; } /* hairlines fade out going down, like a skin fade */
+.sharp .prices-inner { position: relative; } /* content sits above the fade */
+.sharp .price-list li { border-bottom: 1px solid rgba(141, 150, 160, 0.35); } /* steel rule between services */
+.sharp .price-list .name { font-family: var(--wide); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; } /* service names in the wide face */
+.sharp .svc-desc { color: #B9C0C8; } /* steel description text */
+
+/* Photos sit in round copper-framed mirrors, like the ones in the shop */
+.sharp .cut-img, .sharp .inside-img { aspect-ratio: 1; border-radius: 50%; border: 10px solid var(--copper); box-shadow: 0 0 0 3px var(--graphite), 0 24px 48px rgba(0, 0, 0, 0.35); } /* circle mirror with a copper rim */
+.sharp .inside-img { max-width: 420px; } /* the round mirror stays a sensible size */
+
+/* Clean panels and copper buttons */
+.sharp .service-card, .sharp .fact, .sharp .steps li, .sharp .review { border: 1px solid #DDE1E5; background: #fff; box-shadow: none; border-radius: 10px; } /* plain white panels */
+.sharp .service-card:hover { transform: none; } /* no hover lift */
+.sharp .btn-primary { background: var(--copper); color: var(--graphite); box-shadow: none; } /* copper button with dark text, strong contrast */
+.sharp .btn-primary:hover { background: var(--copper-light); color: var(--graphite); } /* lighter on hover */
+.sharp .steps li::before { background: var(--graphite); } /* graphite number disc */
+.sharp .review::before { color: var(--copper); } /* copper stars */
+.sharp .link-row { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 28px; } /* review links side by side */
+.sharp .link-row .text-link { margin-top: 0; color: #8A5428; } /* darker copper links that read on white */
+.sharp .hours-table { background: var(--graphite-2); } /* hours card a shade lighter */
+
+/* ===== Phone action bar ===== */
+.action-bar { display: none; } /* hidden on bigger screens */
+@media (max-width: 640px) {
+  .sharp .action-bar { display: grid; grid-template-columns: 1.4fr 1fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; border-top: 1px solid var(--copper); } /* three buttons along the bottom */
+  .sharp .action-bar a { padding: 16px 6px; text-align: center; font-weight: 700; text-decoration: none; color: #fff; background: var(--graphite); } /* graphite Call and Directions */
+  .sharp .action-bar .action-main { background: var(--copper); color: var(--graphite); } /* copper Book button */
+  .sharp { padding-bottom: 56px; } /* room so the bar never covers the footer */
+  .sharp .hero .btn-row { display: none; } /* the bottom bar already has these */
+  .sharp .cut-img, .sharp .inside-img { width: min(320px, 86%); margin: 0 auto; } /* round mirrors fit small screens */
+}

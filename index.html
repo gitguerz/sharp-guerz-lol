@@ -20,12 +20,30 @@
   <!-- Opens the connection to Google Fonts early so fonts load faster -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Same, for the server that sends the font files -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600;700&display=swap">
   <!-- Loads two fonts: Space Grotesk for headings, Inter for body text -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <!-- Loads all the site's styles from one shared file -->
+  <!-- The block below is business info written for Google, not for people: it helps the shop show up in Maps and search once this is its real site. Every value comes from its Google listing. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BarberShop",
+    "name": "Lookin' Sharp Men's Haircut Lounge",
+    "telephone": "+1-845-391-8002",
+    "address": { "@type": "PostalAddress", "streetAddress": "153 Temple Hill Rd", "addressLocality": "New Windsor", "addressRegion": "NY", "postalCode": "12553", "addressCountry": "US" },
+    "geo": { "@type": "GeoCoordinates", "latitude": 41.4576272, "longitude": -74.0602869 },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Friday"], "opens": "10:00", "closes": "19:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "10:00", "closes": "18:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "15:00" }
+    ],
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": 4.9, "reviewCount": 172 }
+  }
+  </script>
+  <!-- End of the business info for Google -->
 </head>
-<body>
+<body class="sharp">
   <!-- Body holds everything people see -->
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -71,12 +89,14 @@
         <!-- Star rating badge -->
         <h1>Consistent cuts. Every single time.</h1>
         <!-- The one main headline of the page -->
-        <p class="lead">A clean, comfortable men's haircut lounge on Temple Hill Road. Book ahead, skip the wait, and get exactly the cut you asked for.</p>
+        <p class="lead">A clean, comfortable men's haircut lounge on Temple Hill Road. Every cut comes with a drink, a scalp massage and a hot towel. Book ahead, skip the wait, and get exactly the cut you asked for.</p>
         <!-- Intro paragraph -->
         <div class="btn-row">
-          <!-- Row of two buttons -->
-          <a class="btn btn-primary btn-lg" href="tel:+18453918002">Call to book</a>
-          <!-- Main action: start a phone call -->
+          <!-- Row of three buttons -->
+          <a class="btn btn-primary btn-lg" href="https://lookinsharpmenshaircutlou.barberly.app/">Book online</a>
+          <!-- Main action: opens the shop's real booking page on Barberly -->
+          <a class="btn btn-ghost btn-lg" href="tel:+18453918002">Call to book</a>
+          <!-- Second option: start a phone call -->
           <a class="btn btn-ghost btn-lg" href="https://www.google.com/maps/dir/?api=1&amp;destination=153+Temple+Hill+Rd+New+Windsor+NY+12553">Get directions</a>
           <!-- Second option: open directions -->
         </div>
@@ -87,7 +107,7 @@
       <!-- Four quick-fact cards, pulled up over the hero's bottom edge -->
       <li class="fact"><span class="fact-label">Open</span><span class="fact-value">Mon – Sat</span></li>
       <!-- Days and hours -->
-      <li class="fact"><span class="fact-label">Booking</span><span class="fact-value">Easy, by appointment</span></li>
+      <li class="fact"><span class="fact-label">Booking</span><span class="fact-value">Online, or walk in if a chair is free</span></li>
       <!-- Appointments -->
       <li class="fact"><span class="fact-label">Kids</span><span class="fact-value">Boys' cuts too</span></li>
       <!-- Kids welcome -->
@@ -219,8 +239,13 @@
             <!-- Where the quote came from -->
           </figure>
         </div>
-        <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Lookin%27+Sharp+Mens+Haircut+Lounge+153+Temple+Hill+Rd+New+Windsor+NY">Read all reviews on Google</a>
-        <!-- Link to the full list of reviews -->
+        <div class="link-row">
+          <!-- Two review links side by side -->
+          <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Lookin%27+Sharp+Mens+Haircut+Lounge+153+Temple+Hill+Rd+New+Windsor+NY">Read all reviews on Google</a>
+          <!-- Link to the full list of reviews -->
+          <a class="text-link" href="https://search.google.com/local/writereview?placeid=ChIJ84k5pbMt3YkRh3uaH0WmKZo">Leave a review</a>
+          <!-- Opens Google's write-a-review box for the shop -->
+        </div>
       </div>
     </section>
 
@@ -235,6 +260,8 @@
           <h2 id="visit-title">Pull up a chair.</h2>
           <!-- Section heading -->
           <address>153 Temple Hill Rd<br>New Windsor, NY 12553</address>
+          <!-- Street address -->
+          <p>Easy to reach from Newburgh, Vails Gate and Cornwall.</p>
           <!-- Street address -->
           <p><a class="phone" href="tel:+18453918002">845-391-8002</a></p>
           <!-- Phone number that starts a call -->
@@ -266,6 +293,16 @@
       </div>
     </section>
   </main>
+
+  <nav class="action-bar" aria-label="Quick actions">
+    <!-- Bar pinned to the bottom of phone screens -->
+    <a class="action-main" href="https://lookinsharpmenshaircutlou.barberly.app/">Book online</a>
+    <!-- Opens the booking page -->
+    <a href="tel:+18453918002">Call</a>
+    <!-- Starts a phone call -->
+    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=153+Temple+Hill+Rd+New+Windsor+NY+12553">Directions</a>
+    <!-- Opens directions in Maps -->
+  </nav>
 
   <footer class="site-footer wrap">
     <!-- Small print at the bottom -->
