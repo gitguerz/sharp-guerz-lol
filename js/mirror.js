@@ -57,6 +57,18 @@ function buildFog() {                                                // make the
   ft.setTransform(dpr, 0, 0, dpr, 0, 0);                             // back to CSS pixels
   ft.fillStyle = 'rgba(240,245,243,.58)'; ft.fillRect(0, 0, W, H);   // the white of steam
 
+  const mid = document.createElement('canvas');                      // a quarter-size copy of just the headline: soft but readable
+  mid.width = Math.max(2, Math.round(W / 4)); mid.height = Math.max(2, Math.round(H / 4)); // its size
+  const mc = mid.getContext('2d'); mc.scale(mid.width / W, mid.height / H); // full-size coordinates again
+  document.querySelectorAll('[data-fog]').forEach(el => {            // each headline word
+    const b = el.getBoundingClientRect(), cs = getComputedStyle(el); // its box and font
+    mc.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;    // same font
+    mc.fillStyle = cs.color; mc.textBaseline = 'top';                // same color
+    mc.fillText(el.textContent, b.left - r.left, b.top - r.top + parseFloat(cs.fontSize) * .08); // same place
+  });
+  ft.save(); ft.setTransform(1, 0, 0, 1, 0, 0); ft.globalAlpha = .55; // half-strength, like words seen through glass
+  ft.drawImage(mid, 0, 0, fogTex.width, fogTex.height); ft.restore(); // stretch up: a light blur, so the words stand out
+
   let seed = 7;                                                      // fixed seed: the beads look the same every load
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; // tiny repeatable random numbers
   const beads = Math.round(W * H / 900);                             // more glass, more beads
@@ -219,6 +231,19 @@ async function start() {                                             // wait for
   if (!photo.complete) await new Promise(r => photo.addEventListener('load', r, { once: true })); // and the photo is loaded
   buildFog();                                                        // fog it
   requestAnimationFrame(frame);                                      // start the loop
+  if (!still) setTimeout(demo, 900);                                 // then show how it's done
+}
+function demo() {                                                    // one wipe on its own, across the headline, to teach the move
+  const h1 = section.querySelector('h1 .line').getBoundingClientRect(), r = section.getBoundingClientRect(); // where "Lookin'" sits
+  const y0 = h1.top - r.top + h1.height * .55, x0 = h1.left - r.left - 20, x1 = x0 + h1.width * .9; // a streak through the word
+  let t = 0; last = null;                                            // start a fresh stroke
+  const step = () => {                                               // one frame of the demo
+    if (cleared) return;                                             // they already cleared it
+    t += .06; const x = x0 + (x1 - x0) * t, y = y0 + Math.sin(t * Math.PI) * -18; // move right with a slight arc, like a hand
+    wipe(x, y, .9);                                                  // wipe there
+    if (t < 1) requestAnimationFrame(step); else last = null;        // keep going, then lift off
+  };
+  step();                                                            // begin the demo stroke
 }
 start();                                                             // go
 let resizeTimer;                                                     // wait until resizing stops

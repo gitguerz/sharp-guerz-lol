@@ -69,8 +69,8 @@ h2 { font-size: clamp(44px, 6.4vw, 92px); font-weight: 800; } /* section heading
 .lede { font-size: clamp(19px, 1.6vw, 22px); max-width: 34ch; margin: 22px 0 28px; } /* the promise */
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; } /* book, call */
 .fog { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; } /* the steam, on top of everything sharp; clicks pass through to the buttons under it */
-.mirror-ui { position: absolute; z-index: 3; right: clamp(16px, 4vw, 48px); bottom: 54px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; max-width: 520px; } /* hint and buttons, above the steam */
-.wipe-hint { margin: 0; width: 100%; text-align: right; font: 600 20px var(--display); color: var(--ink); } /* what to do */
+.mirror-ui { position: absolute; z-index: 3; right: clamp(16px, 4vw, 48px); top: clamp(24px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; max-width: 520px; } /* hint and buttons, top right so they show in the first view */
+.wipe-hint { margin: 0; width: 100%; text-align: right; font: 800 clamp(22px, 2.2vw, 30px)/1.15 var(--display); color: var(--ink); } /* what to do, big enough to notice */
 .privacy { position: absolute; z-index: 3; right: clamp(16px, 4vw, 48px); bottom: 18px; margin: 0; font-size: 13px; color: var(--soft); } /* camera promise */
 .mirror.is-clear .wipe-hint { color: var(--eucalyptus); }  /* changes once the mirror is clear */
 .hand-dot { position: absolute; z-index: 3; left: -36px; top: -36px; width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--copper); pointer-events: none; } /* follows your palm when the camera is on */
@@ -148,7 +148,8 @@ address a { color: var(--copper); text-decoration: none; } /* phone link */
   .open-badge { display: none; }                           /* logo and book button only */
   .brand small { display: none; }                          /* name only */
   .mirror-clear::after { background: linear-gradient(180deg, rgba(238,243,241,.9) 0%, rgba(238,243,241,.75) 60%, rgba(238,243,241,.4) 100%); } /* wash top to bottom on phones */
-  .mirror-ui { left: 16px; right: 16px; bottom: 64px; justify-content: flex-start; } /* full width, clear of the privacy line */
+  .mirror-ui { left: 16px; right: 16px; top: 20px; justify-content: flex-start; } /* full width, across the top */
+  .mirror-words { padding-top: 170px; }                   /* the headline starts below the hint */
   .wipe-hint { text-align: left; }                         /* left aligned */
   .privacy { left: 16px; right: 16px; }                    /* full width */
   .rule-list div { grid-template-columns: 1fr; gap: 4px; } /* rule over its meaning */
