@@ -3,24 +3,31 @@
 <head>
   <meta charset="utf-8">                                                              <!-- text encoding -->
   <meta name="viewport" content="width=device-width, initial-scale=1">                <!-- phone-friendly scaling -->
-  <title>Lookin' Sharp Men's Haircut Lounge, New Windsor NY (concept by Guerz)</title> <!-- tab title -->
-  <meta name="description" content="Men's and boys' haircuts on Temple Hill Road, New Windsor. Every cut comes with a drink, a scalp massage and a hot towel. Book with Danielle, Ashleigh or Alicia in the Lookin' Sharp app."> <!-- search snippet -->
+  <title>Lookin' Sharp | Men's Haircuts in New Windsor, NY (concept by Guerz)</title> <!-- tab title -->
+  <meta name="description" content="Men's and boys' haircuts at 153 Temple Hill Rd, New Windsor, NY. Every cut comes with a drink, a scalp massage and a hot towel. Book online."> <!-- search snippet -->
   <meta name="robots" content="noindex">                                              <!-- concept only: keep it out of search -->
-  <meta property="og:title" content="Lookin' Sharp: wipe the mirror">                 <!-- link preview title -->
-  <meta property="og:image" content="https://sharp.guerz.lol/images/mirror-wall.webp"> <!-- link preview image, absolute URL -->
   <link rel="icon" href="images/logo.png">                                            <!-- tab icon: their own logo -->
   <link rel="preconnect" href="https://fonts.googleapis.com">                          <!-- warm up the font host -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>                 <!-- and the font files -->
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"> <!-- characterful grotesque for headings, very readable body -->
-  <link rel="stylesheet" href="styles.css?v=3">                                        <!-- all styles live here -->
+  <link rel="stylesheet" href="styles.css?v=20261225c">                                        <!-- all styles live here -->
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BarberShop","name":"Lookin' Sharp Men's Haircut Lounge","telephone":"+1-845-391-8002","address":{"@type":"PostalAddress","streetAddress":"153 Temple Hill Rd","addressLocality":"New Windsor","addressRegion":"NY","postalCode":"12553","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":41.4576272,"longitude":-74.0602869},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Friday"],"opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"15:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":4.9,"reviewCount":172}}
+  {"@context":"https://schema.org","@type":"BarberShop","name":"Lookin' Sharp Men's Haircut Lounge", "description": "Men's and boys' haircuts at 153 Temple Hill Rd, New Windsor, NY. Every cut comes with a drink, a scalp massage and a hot towel. Book online.", "image": "https://sharp.guerz.lol/images/og.jpg", "url": "https://sharp.guerz.lol/","telephone":"+1-845-391-8002","address":{"@type":"PostalAddress","streetAddress":"153 Temple Hill Rd","addressLocality":"New Windsor","addressRegion":"NY","postalCode":"12553","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":41.4576272,"longitude":-74.0602869},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Friday"],"opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"15:00"}]}
   </script>                                                                            <!-- business details for search engines -->
+  <link rel="canonical" href="https://sharp.guerz.lol/">                          <!-- the one true address of this page -->
+  <meta property="og:type" content="website">                  <!-- link previews: what this is -->
+  <meta property="og:title" content="Lookin' Sharp | Men's Haircuts in New Windsor, NY (concept by Guerz)"> <!-- link previews: headline -->
+  <meta property="og:description" content="Men's and boys' haircuts at 153 Temple Hill Rd, New Windsor, NY. Every cut comes with a drink, a scalp massage and a hot towel. Book online."> <!-- link previews: blurb -->
+  <meta property="og:url" content="https://sharp.guerz.lol/">                     <!-- link previews: address -->
+  <meta property="og:locale" content="en_US">                  <!-- link previews: language -->
+  <meta property="og:image" content="https://sharp.guerz.lol/images/og.jpg"> <!-- link previews: picture -->
+  <meta property="og:image:alt" content="A steamed-up barbershop mirror"> <!-- and its description -->
+  <meta name="twitter:card" content="summary_large_image">     <!-- big picture on X -->
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>                                     <!-- keyboard users jump past the header -->
 
-  <p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not Lookin' Sharp's official site. The logo is theirs; the photos are stand-ins.</p> <!-- honest banner -->
+  <aside aria-label="About this concept"><p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not Lookin' Sharp's official site. The logo is theirs; the photos are stand-ins.</p></aside> <!-- honest banner -->
 
   <header class="top">
     <a class="brand" href="#main"><img src="images/logo.png" alt="" width="56" height="56"><span>Lookin' Sharp<small>Men's Haircut Lounge</small></span></a> <!-- their logo and name -->
@@ -34,7 +41,7 @@
     <a class="btn btn-ink" href="https://lookinsharpmenshaircutlou.barberly.app/booking">Book a chair</a> <!-- their own booking page -->
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- HERO: a mirror fogged by the hot towel; wipe it clear -->
     <section class="mirror" aria-labelledby="hero-title">
       <div class="mirror-clear" id="mirror-clear">                                     <!-- what's behind the fog: sharp -->
@@ -51,7 +58,7 @@
       </div>
       <canvas class="fog" id="fog" aria-hidden="true"></canvas>                        <!-- the steam, drawn in code -->
       <div class="mirror-ui">
-        <p class="wipe-hint" id="wipe-hint">Fresh off the hot towel. Wipe the mirror.</p> <!-- what to do -->
+        <p class="wipe-hint" id="wipe-hint" role="status">Fresh off the hot towel. Wipe the mirror.</p> <!-- what to do -->
         <button type="button" class="btn btn-glass" id="hand-on">Wipe with my hand</button> <!-- camera: wave to wipe -->
         <button type="button" class="btn btn-glass" id="clear-all">Clear it for me</button> <!-- no-wipe option, for keyboards and screen readers -->
       </div>
@@ -146,7 +153,7 @@
     <p>Concept by <a href="https://guerz.lol/websites.html">Guerz</a>, December 2026. The steam is drawn in code; hand tracking runs on your device.</p>
   </footer>
 
-  <video id="cam" playsinline muted></video>                                          <!-- camera feed, hidden -->
-  <script type="module" src="js/mirror.js?v=2"></script>                              <!-- the fogged mirror -->
+  <video id="cam" playsinline muted aria-hidden="true" tabindex="-1"></video>                                          <!-- camera feed, hidden -->
+  <script type="module" src="js/mirror.js?v=20261225c"></script>                              <!-- the fogged mirror -->
 </body>
 </html>

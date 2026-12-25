@@ -183,7 +183,7 @@ handBtn.addEventListener('click', async () => {                      // "Wipe wi
       const files = await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'); // its engine
       landmarker = await vision.HandLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task', delegate: 'GPU' }, runningMode: 'VIDEO', numHands: 1 }); // one hand, video mode
     }
-    camOn = true; handBtn.setAttribute('aria-pressed', 'true'); handBtn.textContent = 'Camera off'; // it's on
+    camOn = true; handBtn.textContent = 'Turn camera off'; // it's on
     hint.textContent = 'Hold up your hand and wave it across the glass.'; // new instruction
     dot = document.createElement('span'); dot.className = 'hand-dot'; section.appendChild(dot); // a ring that follows your fingertip
     track(video);                                                    // start watching the hand
@@ -208,7 +208,7 @@ function stopCam() {                                                 // turn the
   camOn = false; const v = document.getElementById('cam');           // stop tracking
   if (v.srcObject) v.srcObject.getTracks().forEach(t => t.stop());   // release the camera
   v.srcObject = null; if (dot) { dot.remove(); dot = null; }         // clean up
-  handBtn.setAttribute('aria-pressed', 'false'); handBtn.textContent = 'Wipe with my hand'; // back to the start
+  handBtn.textContent = 'Wipe with my hand'; // back to the start
 }
 
 // ---------- open now, and today's row in the hours ----------
