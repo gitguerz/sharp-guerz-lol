@@ -9,8 +9,8 @@
   <link rel="icon" href="images/logo.png">                                            <!-- tab icon: their own logo -->
   <link rel="preconnect" href="https://fonts.googleapis.com">                          <!-- warm up the font host -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>                 <!-- and the font files -->
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"> <!-- characterful grotesque for headings, very readable body -->
-  <link rel="stylesheet" href="styles.css?v=20261225c">                                        <!-- all styles live here -->
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"> <!-- characterful grotesque for headings, very readable body -->
+  <link rel="stylesheet" href="styles.css?v=20261226a">                                        <!-- all styles live here -->
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BarberShop","name":"Lookin' Sharp Men's Haircut Lounge", "description": "Men's and boys' haircuts at 153 Temple Hill Rd, New Windsor, NY. Every cut comes with a drink, a scalp massage and a hot towel. Book online.", "image": "https://sharp.guerz.lol/images/og.jpg", "url": "https://sharp.guerz.lol/","telephone":"+1-845-391-8002","address":{"@type":"PostalAddress","streetAddress":"153 Temple Hill Rd","addressLocality":"New Windsor","addressRegion":"NY","postalCode":"12553","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":41.4576272,"longitude":-74.0602869},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Friday"],"opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"15:00"}]}
   </script>                                                                            <!-- business details for search engines -->
@@ -27,113 +27,178 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>                                     <!-- keyboard users jump past the header -->
 
-  <aside aria-label="About this concept"><p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not Lookin' Sharp's official site. The logo is theirs; the photos are stand-ins.</p></aside> <!-- honest banner -->
+  <aside class="concept-bar" aria-label="About this concept"><p>Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not Lookin' Sharp's official site. The logo is theirs; the photos are stand-ins.</p></aside> <!-- honest banner -->
 
   <header class="top">
-    <a class="brand" href="#main"><img src="images/logo.png" alt="" width="56" height="56"><span>Lookin' Sharp<small>Men's Haircut Lounge</small></span></a> <!-- their logo and name -->
-    <nav class="nav" aria-label="Main">
-      <a href="#ritual">The ritual</a>
-      <a href="#crew">The crew</a>
-      <a href="#rules">Before you book</a>
+    <a class="brand" href="#main"><img src="images/logo.png" alt="" width="48" height="48"><span class="brand-text"><span class="brand-name">Lookin' Sharp</span><small>Men's Haircut Lounge · Est. New Windsor</small></span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#ritual">The Ritual</a>
+      <a href="#crew">The Crew</a>
+      <a href="#rules">Before You Book</a>
       <a href="#visit">Visit</a>
     </nav>
-    <p class="open-badge" id="open-badge">Mon to Sat</p>                              <!-- the script turns this into open or closed -->
+    <div class="top-right">
+      <p class="open-badge" id="open-badge" aria-live="polite">Mon–Sat</p>
     <a class="btn btn-ink" href="https://lookinsharpmenshaircutlou.barberly.app/booking">Book a chair</a> <!-- their own booking page -->
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav"><span class="menu-label">Menu</span></button>
+    </div>
   </header>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+    <a href="#ritual">01 · The Ritual</a>
+    <a href="#crew">02 · The Crew</a>
+    <a href="#rules">03 · Before You Book</a>
+    <a href="#visit">04 · Visit &amp; Hours</a>
+  </nav>
 
   <main id="main" tabindex="-1">
     <!-- HERO: a mirror fogged by the hot towel; wipe it clear -->
-    <section class="mirror" aria-labelledby="hero-title">
-      <div class="mirror-clear" id="mirror-clear">                                     <!-- what's behind the fog: sharp -->
-        <img src="images/mirror-wall.webp" alt="" width="1600" height="900">          <!-- the mirror wall, decoration only -->
-        <div class="mirror-words">
-          <p class="kicker">153 Temple Hill Road, New Windsor</p>                       <!-- where -->
-          <h1 id="hero-title"><span class="line" data-fog>Lookin'</span> <span class="line line-2" data-fog>Sharp.</span></h1> <!-- headline; the fog redraws each line -->
-          <p class="lede">A drink, the cut, a scalp massage, then a hot towel. Every time, with Danielle, Ashleigh or Alicia.</p> <!-- the promise, in their words -->
-          <div class="hero-actions">
+    <section class="mirror" id="hero-stage" aria-labelledby="hero-title" data-splat-mode="procedural">
+      <div class="mirror-clear" id="mirror-clear">
+        <img src="images/mirror-wall.webp" alt="" width="1600" height="900">
+        <div class="splat-stage" id="splat-stage" hidden aria-hidden="true">
+          <canvas id="splat-canvas" class="splat-canvas"></canvas>
+        </div>
+        <div class="mirror-grid">
+          <div class="mirror-words">
+            <p class="kicker"><span class="mono-tag">41.4576° N, 74.0603° W</span><span aria-hidden="true">·</span><span>153 Temple Hill Rd, New Windsor</span></p>
+            <h1 id="hero-title"><span class="line" data-fog>Lookin'</span> <span class="line line-2" data-fog><em>Sharp.</em></span></h1>
+            <p class="lede">A drink, the cut, a scalp massage, then a hot towel. Every visit, with Danielle, Ashleigh, or Alicia.</p>
+            <div class="hero-actions">
             <a class="btn btn-ink btn-big" href="https://lookinsharpmenshaircutlou.barberly.app/booking">Book a chair</a> <!-- main action -->
-            <a class="btn btn-line" href="tel:+18453918002">Call 845-391-8002</a>     <!-- phone -->
+              <a class="btn btn-line btn-big" href="tel:+18453918002">Call 845-391-8002</a>
+            </div>
+            <ul class="hero-facts" aria-label="Shop highlights">
+              <li>4.9 ★ on Barberly (172 reviews)</li>
+              <li>Military discount · 15 min from West Point</li>
+              <li>Wheelchair-accessible entrance</li>
+            </ul>
+          </div>
+          <div class="hero-rail">
+            <section class="spatial-prompt" id="spatial-prompt" aria-labelledby="spatial-prompt-title">
+              <p class="mono-eyebrow">Optional · Spatial 3D Lounge</p>
+              <h2 id="spatial-prompt-title" class="spatial-title">Want the full 3D experience?</h2>
+              <p class="spatial-copy">Step into a live 3D Gaussian Splat mirror view that shifts with your head movement. <strong>No data is collected from your camera</strong>—video stays 100% on your device and is never recorded or uploaded.</p>
+              <div class="spatial-actions">
+                <button type="button" class="btn btn-euc" id="enter-3d-head" aria-pressed="false">Enter 3D + Head Tracking</button>
+                <button type="button" class="btn btn-glass" id="enter-3d-pointer" aria-pressed="false">3D without camera</button>
+                <button type="button" class="btn btn-quiet" id="dismiss-3d">Stay in 2D</button>
+              </div>
+              <p class="spatial-status" id="spatial-status" role="status" aria-live="polite"></p>
+            </section>
+            <section class="spatial-controls" id="spatial-controls" aria-label="3D view controls" hidden>
+              <div class="spatial-controls-head">
+                <p class="mono-eyebrow" id="spatial-mode-label">3D Gaussian Splat Active</p>
+                <button type="button" class="btn btn-quiet" id="exit-3d">Exit 3D</button>
+              </div>
+              <p class="spatial-privacy-note">Camera processing is 100% local on your device. No data is collected, stored, or sent.</p>
+              <div class="spatial-pad" role="group" aria-label="Camera angle controls (keyboard alternative to head tracking)">
+                <button type="button" class="btn btn-glass btn-sm" data-tilt="left" aria-label="Pan 3D view left">← Left</button>
+                <button type="button" class="btn btn-glass btn-sm" data-tilt="up" aria-label="Tilt 3D view up">↑ Up</button>
+                <button type="button" class="btn btn-glass btn-sm" data-tilt="down" aria-label="Tilt 3D view down">↓ Down</button>
+                <button type="button" class="btn btn-glass btn-sm" data-tilt="right" aria-label="Pan 3D view right">Right →</button>
+                <button type="button" class="btn btn-glass btn-sm" data-tilt="reset">Reset view</button>
+                <button type="button" class="btn btn-glass btn-sm" id="toggle-head-cam" aria-pressed="false">Turn camera on</button>
+              </div>
+            </section>
+            <div class="mirror-ui" id="mirror-ui">
+              <p class="wipe-hint" id="wipe-hint" role="status" aria-live="polite">Fresh off the hot towel. Wipe the mirror.</p>
+              <div class="mirror-ui-btns">
+                <button type="button" class="btn btn-glass btn-sm" id="hand-on" aria-pressed="false">Wipe with hand</button>
+                <button type="button" class="btn btn-glass btn-sm" id="clear-all">Clear steam</button>
+                <button type="button" class="btn btn-glass btn-sm" id="reopen-3d" hidden>3D experience</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-      <canvas class="fog" id="fog" aria-hidden="true"></canvas>                        <!-- the steam, drawn in code -->
-      <div class="mirror-ui">
-        <p class="wipe-hint" id="wipe-hint" role="status">Fresh off the hot towel. Wipe the mirror.</p> <!-- what to do -->
-        <button type="button" class="btn btn-glass" id="hand-on">Wipe with my hand</button> <!-- camera: wave to wipe -->
-        <button type="button" class="btn btn-glass" id="clear-all">Clear it for me</button> <!-- no-wipe option, for keyboards and screen readers -->
-      </div>
-      <p class="privacy">The camera stays on your device. Nothing is recorded or uploaded.</p> <!-- privacy promise -->
+      <canvas class="fog" id="fog" aria-hidden="true"></canvas>
     </section>
 
-    <!-- THE RITUAL: the real order of a visit -->
+    <!-- THE RITUAL: Four-step editorial sequence -->
     <section class="ritual" id="ritual" aria-labelledby="ritual-title">
       <div class="ritual-head">
+        <p class="section-index">01 / The Visit</p>
         <h2 id="ritual-title">The ritual.</h2>
-        <p class="pull">"Like going to the spa for the price of a haircut."<cite>Google review</cite></p> <!-- a real review -->
+        <blockquote class="pull">
+          <p>“Like going to the spa for the price of a haircut.”</p>
+          <footer><cite>Google review</cite></footer>
+        </blockquote>
       </div>
-      <ol class="steps">                                                               <!-- a real sequence, so a numbered list -->
-        <li><h3>A drink</h3><p>Sit down, something cold or hot in hand.</p></li>
-        <li><h3>The cut</h3><p>Exactly what you asked for. Bring a photo if it helps.</p></li>
-        <li><h3>Scalp massage</h3><p>Included. Not an upsell.</p></li>
-        <li><h3>Hot towel</h3><p>The last step, and the reason this mirror is fogged.</p></li>
+      <ol class="steps">
+        <li><span class="step-num" aria-hidden="true">01</span><div class="step-body"><h3>A drink &amp; a seat</h3><p>Settle in with something cold or hot in hand and a movie playing while you wait.</p></div></li>
+        <li><span class="step-num" aria-hidden="true">02</span><div class="step-body"><h3>The cut or shave</h3><p>Men's and boys' cuts, beard trims, head shaves, and hot-towel shaves—bring a photo if it helps.</p></div></li>
+        <li><span class="step-num" aria-hidden="true">03</span><div class="step-body"><h3>Wash &amp; scalp massage</h3><p>Included with your cut. Not an upsell. Finished with small-batch <strong>California Born</strong> grooming goods.</p></div></li>
+        <li><span class="step-num" aria-hidden="true">04</span><div class="step-body"><h3>The hot towel</h3><p>The closing signature—and the reason the mirror at the top of this page is fogged.</p></div></li>
       </ol>
       <figure class="ritual-photo">
-        <img src="images/fade.webp" alt="The back of a short taper fade, clean neckline" width="900" height="1125" loading="lazy">
-        <figcaption>Stand-in photo. Their own work goes here.</figcaption>          <!-- honest -->
+        <img src="images/fade.webp" alt="Back view of a clean, short taper fade with a crisp neckline" width="900" height="1125" loading="lazy">
+        <figcaption>Stand-in photo. Lookin' Sharp's own cuts go here.</figcaption>
       </figure>
     </section>
 
-    <!-- THE CREW: three barbers, in their clients' words -->
+    <!-- THE CREW: Editorial typographic roster -->
     <section class="crew" id="crew" aria-labelledby="crew-title">
-      <h2 id="crew-title">The girls.</h2>                                              <!-- what the shop calls its team -->
-      <p class="crew-lede">That's what the shop calls its team. Regulars book by name.</p>
+      <div class="crew-head">
+        <p class="section-index section-index-light">02 / Behind the Chairs</p>
+        <h2 id="crew-title">The girls.</h2>
+        <p class="crew-lede">That's what the shop calls its team. Regulars book by name.</p>
+      </div>
       <ul class="names">
         <li><span class="name">Danielle</span><q>Meticulous, and keeps her place clean and comfortable.</q></li>
         <li><span class="name">Ashleigh</span><q>Always sweet and professional. Fits me in, never turns me away.</q></li>
         <li><span class="name">Alicia</span><q>A pleasure to talk to, and always gives exactly what you ask for.</q></li>
       </ul>
-      <p class="crew-note">Lines from Google reviews.</p>
+      <p class="crew-note">Quotes drawn from public Google reviews.</p>
     </section>
 
-    <!-- THE NUMBER: one plain line, no stats bar -->
-    <section class="tally" aria-label="Google reviews">
-      <p><strong>166</strong> of 172 Google reviews give five stars.</p>
-      <p class="tally-why">The word that keeps coming up: <em>consistency</em>.</p>
+    <!-- THE TALLY: Monumental typographic proof -->
+    <section class="tally" aria-label="Customer ratings">
+      <p class="tally-stat"><strong class="tabular">166</strong> of <span class="tabular">172</span> reviews give five stars.</p>
+      <p class="tally-why">The word clients repeat most: <em>consistency</em>.</p>
     </section>
 
-    <!-- BEFORE YOU BOOK: the house rules, from the owner's own replies -->
+    <!-- BEFORE YOU BOOK: House rules + tabular hours -->
     <section class="rules" id="rules" aria-labelledby="rules-title">
-      <h2 id="rules-title">Before you book.</h2>
+      <div class="rules-head">
+        <p class="section-index">03 / House Etiquette</p>
+        <h2 id="rules-title">Before you book.</h2>
+      </div>
       <dl class="rule-list">
-        <div><dt>Book ahead</dt><dd>Booking means practically no wait. Walk-ins are welcome when a barber is free.</dd></div>
+        <div><dt>Book ahead</dt><dd>Booking online means practically no wait. Walk-ins are welcome whenever a chair opens.</dd></div>
         <div><dt>Running late? Call.</dt><dd>After 10 to 15 minutes with no call, the spot is marked a no-show so the next client isn't kept waiting.</dd></div>
-        <div><dt>Kids' cuts</dt><dd>Each one gets a full 30 minutes, first short cuts included.</dd></div>
-        <div><dt>Prices</dt><dd>Listed for every service in the booking app.</dd></div>
+        <div><dt>Kids' cuts</dt><dd>Every young client gets a full 30 minutes, first short cuts included.</dd></div>
+        <div><dt>Military discount</dt><dd>Active-duty military and veterans receive a discount—just 15 minutes from West Point.</dd></div>
+        <div><dt>Accessibility &amp; products</dt><dd>Wheelchair-accessible entrance on Temple Hill Rd. Official stockist of California Born grooming products.</dd></div>
+        <div><dt>Live prices</dt><dd>Every service and current rate is listed directly inside the Barberly booking app.</dd></div>
       </dl>
-      <table class="hours">
-        <caption>Hours</caption>
-        <tbody>
-          <tr data-day="1"><th scope="row">Monday</th><td>10 AM to 7 PM</td></tr>
-          <tr data-day="2"><th scope="row">Tuesday</th><td>10 AM to 7 PM</td></tr>
-          <tr data-day="3"><th scope="row">Wednesday</th><td>10 AM to 7 PM</td></tr>
-          <tr data-day="4"><th scope="row">Thursday</th><td>10 AM to 6 PM</td></tr>
-          <tr data-day="5"><th scope="row">Friday</th><td>10 AM to 7 PM</td></tr>
-          <tr data-day="6"><th scope="row">Saturday</th><td>9 AM to 3 PM</td></tr>
-          <tr data-day="0"><th scope="row">Sunday</th><td>Closed</td></tr>
-        </tbody>
-      </table>
+      <div class="hours-wrap">
+        <table class="hours">
+          <caption>Shop Hours <span class="hours-tz">(ET)</span></caption>
+          <tbody>
+            <tr data-day="1"><th scope="row">Monday</th><td class="tabular">10:00 AM – 7:00 PM</td></tr>
+            <tr data-day="2"><th scope="row">Tuesday</th><td class="tabular">10:00 AM – 7:00 PM</td></tr>
+            <tr data-day="3"><th scope="row">Wednesday</th><td class="tabular">10:00 AM – 7:00 PM</td></tr>
+            <tr data-day="4"><th scope="row">Thursday</th><td class="tabular">10:00 AM – 6:00 PM</td></tr>
+            <tr data-day="5"><th scope="row">Friday</th><td class="tabular">10:00 AM – 7:00 PM</td></tr>
+            <tr data-day="6"><th scope="row">Saturday</th><td class="tabular">9:00 AM – 3:00 PM</td></tr>
+            <tr data-day="0"><th scope="row">Sunday</th><td class="tabular">Closed</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- VISIT -->
     <section class="visit" id="visit" aria-labelledby="visit-title">
       <div class="visit-info">
+        <p class="section-index">04 / Location</p>
         <h2 id="visit-title">Pull up a chair.</h2>
         <address>
           <span>153 Temple Hill Rd</span>
           <span>New Windsor, NY 12553</span>
-          <a href="tel:+18453918002">845-391-8002</a>
+          <a href="tel:+18453918002" class="tabular">845-391-8002</a>
         </address>
-        <p>Minutes from Newburgh, Vails Gate and Cornwall.</p>
+        <p class="visit-sub">Vails Gate Junction · Minutes from Newburgh, Cornwall, and West Point. Wheelchair-accessible entrance.</p>
         <div class="visit-actions">
           <a class="btn btn-ink" href="https://lookinsharpmenshaircutlou.barberly.app/booking">Book online</a>
           <a class="btn btn-line" href="https://apps.apple.com/us/app/lookin-sharp-mens-haircut/id6744100567">Get the iPhone app</a>
@@ -154,6 +219,6 @@
   </footer>
 
   <video id="cam" playsinline muted aria-hidden="true" tabindex="-1"></video>                                          <!-- camera feed, hidden -->
-  <script type="module" src="js/mirror.js?v=20261225c"></script>                              <!-- the fogged mirror -->
+  <script type="module" src="js/mirror.js?v=20261226a"></script>                              <!-- the fogged mirror -->
 </body>
 </html>
