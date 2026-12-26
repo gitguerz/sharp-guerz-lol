@@ -1,6 +1,6 @@
-// Lookin' Sharp Men's Haircut Lounge — Interactive Mirror, Accessible Mobile Nav & Lazy 3D Lounge Bridge
-// Accessibility first: honors prefers-reduced-motion, keyboard navigation, live status announcements,
-// and loads 0 KB of 3D/camera bundles until the visitor explicitly opts in.
+// Lookin' Sharp Men's Haircut Lounge — Steamed Mirror, Hand-Wipe Camera & Accessible Mobile Nav
+// Accessibility first: honors prefers-reduced-motion, keyboard controls, live status announcements,
+// and guarantees instant, reliable camera shutdown with zero data collection.
 
 const section = document.querySelector('.mirror');
 const canvas = document.getElementById('fog');
@@ -8,10 +8,12 @@ const ctx = canvas.getContext('2d');
 const photo = document.querySelector('.mirror-clear > img');
 const hint = document.getElementById('wipe-hint');
 const clearBtn = document.getElementById('clear-all');
+const refogBtn = document.getElementById('refog-mirror');
 const handBtn = document.getElementById('hand-on');
+const video = document.getElementById('cam');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Mobile navigation (WCAG keyboard + Escape support)
+// ---------- Mobile Navigation (WCAG keyboard + Escape support) ----------
 const menuToggle = document.getElementById('menu-toggle');
 const mobileNav = document.getElementById('mobile-nav');
 if (menuToggle && mobileNav) {
@@ -40,6 +42,7 @@ let W = 0, H = 0, dpr = 1;
 let fogTex = null;
 let cleared = still; // WCAG: reduced-motion users start with a crisp, clear mirror
 let last = null;
+let fogRafId = 0;
 const drips = [];
 
 function buildFog() {
@@ -51,11 +54,6 @@ function buildFog() {
   canvas.height = Math.round(H * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  if (cleared) {
-    ctx.clearRect(0, 0, W, H);
-    return;
-  }
-
   const s = 1 / 14;
   const small = document.createElement('canvas');
   small.width = Math.max(2, Math.round(W * s));
@@ -63,12 +61,14 @@ function buildFog() {
   const sc = small.getContext('2d');
   sc.scale(small.width / W, small.height / H);
 
-  const ir = photo.naturalWidth / photo.naturalHeight;
-  const fr = W / H;
-  let dw = W, dh = H, dx = 0, dy = 0;
-  if (ir > fr) { dw = H * ir; dx = (W - dw) / 2; }
-  else { dh = W / ir; dy = (H - dh) / 2; }
-  if (photo.complete && photo.naturalWidth) sc.drawImage(photo, dx, dy, dw, dh);
+  if (photo.complete && photo.naturalWidth) {
+    const ir = photo.naturalWidth / photo.naturalHeight;
+    const fr = W / H;
+    let dw = W, dh = H, dx = 0, dy = 0;
+    if (ir > fr) { dw = H * ir; dx = (W - dw) / 2; }
+    else { dh = W / ir; dy = (H - dh) / 2; }
+    sc.drawImage(photo, dx, dy, dw, dh);
+  }
 
   const wash = sc.createLinearGradient(0, 0, W, 0);
   wash.addColorStop(0, 'rgba(238,243,241,.94)');
@@ -108,6 +108,10 @@ function buildFog() {
     ft.beginPath(); ft.arc(x + rad * 0.35, y + rad * 0.45, rad * 0.7, 0, Math.PI * 2); ft.fill();
   }
 
+  if (cleared) {
+    ctx.clearRect(0, 0, W, H);
+    return;
+  }
   ctx.globalCompositeOperation = 'source-over';
   ctx.drawImage(fogTex, 0, 0, W, H);
 }
@@ -139,7 +143,7 @@ function local(e) {
 }
 
 section.addEventListener('pointermove', (e) => {
-  if (cleared || e.target.closest('button, a, .spatial-prompt, .spatial-controls, .mirror-ui')) {
+  if (cleared || e.target.closest('button, a, .mirror-ui')) {
     last = null;
     return;
   }
@@ -177,13 +181,13 @@ function frame() {
     }
     ctx.restore();
   }
-  if (!cleared) requestAnimationFrame(frame);
+  if (!cleared) fogRafId = requestAnimationFrame(frame);
 }
 
 const probe = document.createElement('canvas');
 probe.width = 64; probe.height = 36;
 const pc = probe.getContext('2d', { willReadFrequently: true });
-const measureTimer = setInterval(() => {
+setInterval(() => {
   if (cleared || !W) return;
   pc.clearRect(0, 0, 64, 36);
   pc.drawImage(canvas, 0, 0, 64, 36);
@@ -193,14 +197,15 @@ const measureTimer = setInterval(() => {
   if (clearCount / (64 * 36) > 0.52) finishSteam();
 }, 450);
 
-function finishSteam(silent = false) {
+function finishSteam() {
   if (cleared) return;
   cleared = true;
-  clearInterval(measureTimer);
+  cancelAnimationFrame(fogRafId);
   section.classList.add('is-clear');
   fadeSteam(1);
-  if (!silent) hint.textContent = "Mirror cleared. Lookin' sharp.";
+  hint.textContent = "Mirror cleared. Lookin' sharp.";
   clearBtn.hidden = true;
+  if (refogBtn) refogBtn.hidden = false;
 }
 
 function fadeSteam(t) {
@@ -211,6 +216,21 @@ function fadeSteam(t) {
   ctx.restore();
   if (t < 24 && !still) requestAnimationFrame(() => fadeSteam(t + 1));
   else ctx.clearRect(0, 0, W, H);
+}
+
+function refogMirror() {
+  cleared = false;
+  last = null;
+  drips.length = 0;
+  section.classList.remove('is-clear');
+  clearBtn.hidden = false;
+  if (refogBtn) refogBtn.hidden = true;
+  hint.textContent = camState === 'on'
+    ? 'Wave your hand across the mirror to wipe the steam.'
+    : 'Fresh off the hot towel. Wipe the mirror.';
+  buildFog();
+  cancelAnimationFrame(fogRafId);
+  fogRafId = requestAnimationFrame(frame);
 }
 
 clearBtn.addEventListener('click', () => {
@@ -229,128 +249,149 @@ clearBtn.addEventListener('click', () => {
   sweep();
 });
 
-// ---------- Hand-wipe camera (existing feature, hardened with aria-pressed) ----------
-let handLandmarker = null, handCamOn = false, dot = null;
-handBtn.addEventListener('click', async () => {
-  if (handCamOn) { stopHandCam(); return; }
-  handBtn.textContent = 'Starting camera…';
+if (refogBtn) {
+  refogBtn.addEventListener('click', refogMirror);
+}
+
+// ---------- Hand-Wipe Camera (Guaranteed Instant Shutdown) ----------
+let handLandmarker = null;
+let activeStream = null;
+let camState = 'off'; // 'off' | 'starting' | 'on'
+let camSession = 0;
+let camRafId = 0;
+let dot = null;
+
+function stopCam() {
+  camSession++; // invalidates any in-flight getUserMedia or MediaPipe load
+  camState = 'off';
+  cancelAnimationFrame(camRafId);
+  camRafId = 0;
+
+  if (activeStream) {
+    activeStream.getTracks().forEach((track) => {
+      track.enabled = false;
+      track.stop();
+    });
+    activeStream = null;
+  }
+  if (video.srcObject) {
+    video.srcObject.getTracks().forEach((track) => {
+      track.enabled = false;
+      track.stop();
+    });
+  }
+  video.pause();
+  video.srcObject = null;
+  video.removeAttribute('src');
+
+  if (dot) {
+    dot.remove();
+    dot = null;
+  }
+  last = null;
+
+  handBtn.setAttribute('aria-pressed', 'false');
+  handBtn.textContent = 'Wipe with my hand';
+  hint.textContent = cleared
+    ? "Camera off. Mirror cleared—lookin' sharp."
+    : 'Camera off. Drag a finger or mouse to wipe, or click Clear steam.';
+}
+
+async function startCam() {
+  const session = ++camSession;
+  camState = 'starting';
+  handBtn.setAttribute('aria-pressed', 'true');
+  handBtn.textContent = 'Cancel camera…';
+  hint.textContent = 'Requesting local camera access…';
+
   try {
-    const video = document.getElementById('cam');
-    video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 640, height: 480 } });
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user', width: 640, height: 480 },
+      audio: false
+    });
+
+    // If user clicked off while permission prompt was open, shut down immediately
+    if (session !== camSession) {
+      stream.getTracks().forEach((t) => t.stop());
+      return;
+    }
+
+    activeStream = stream;
+    video.srcObject = stream;
     await video.play();
+
     if (!handLandmarker) {
       const vision = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
       const files = await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
-      handLandmarker = await vision.HandLandmarker.createFromOptions(files, {
-        baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task', delegate: 'GPU' },
+      const model = await vision.HandLandmarker.createFromOptions(files, {
+        baseOptions: {
+          modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',
+          delegate: 'GPU'
+        },
         runningMode: 'VIDEO',
         numHands: 1
       });
+      if (session !== camSession) {
+        model.close?.();
+        return;
+      }
+      handLandmarker = model;
     }
-    handCamOn = true;
+
+    if (session !== camSession) return;
+
+    camState = 'on';
     handBtn.setAttribute('aria-pressed', 'true');
-    handBtn.textContent = 'Stop hand cam';
-    hint.textContent = 'Wave your hand across the mirror. Camera stays on your device.';
+    handBtn.textContent = 'Turn camera off';
+    hint.textContent = cleared
+      ? 'Camera active locally. Click Re-fog mirror to wipe again.'
+      : 'Hold up your hand and wave across the glass.';
+
     dot = document.createElement('span');
     dot.className = 'hand-dot';
     dot.setAttribute('aria-hidden', 'true');
+    dot.hidden = true;
     section.appendChild(dot);
-    trackHand(video);
+
+    trackHand(session);
   } catch {
-    handBtn.setAttribute('aria-pressed', 'false');
-    handBtn.textContent = 'Camera unavailable';
-    hint.textContent = 'No camera detected. Drag a finger or mouse, or click Clear steam.';
+    if (session !== camSession) return;
+    stopCam();
+    hint.textContent = 'Camera unavailable or declined. Drag a finger or mouse, or click Clear steam.';
   }
-});
-
-function trackHand(video) {
-  if (!handCamOn) return;
-  const res = handLandmarker.detectForVideo(video, performance.now());
-  const hand = res.landmarks && res.landmarks[0];
-  if (hand) {
-    const palm = hand[9];
-    const x = (1 - palm.x) * W;
-    const y = palm.y * H;
-    if (!cleared) wipe(x, y, 1.5);
-    dot.style.transform = `translate(${x}px, ${y}px)`;
-    dot.hidden = false;
-  } else {
-    last = null;
-    if (dot) dot.hidden = true;
-  }
-  requestAnimationFrame(() => trackHand(video));
 }
 
-function stopHandCam() {
-  handCamOn = false;
-  const v = document.getElementById('cam');
-  if (v.srcObject) v.srcObject.getTracks().forEach((t) => t.stop());
-  v.srcObject = null;
-  if (dot) { dot.remove(); dot = null; }
-  handBtn.setAttribute('aria-pressed', 'false');
-  handBtn.textContent = 'Wipe with hand';
-}
-
-// ---------- Lazy-Loaded 3D Gaussian Splat + Head-Tracking Opt-In ----------
-const promptCard = document.getElementById('spatial-prompt');
-const controlsCard = document.getElementById('spatial-controls');
-const statusEl = document.getElementById('spatial-status');
-const enterHeadBtn = document.getElementById('enter-3d-head');
-const enterPointerBtn = document.getElementById('enter-3d-pointer');
-const dismiss3dBtn = document.getElementById('dismiss-3d');
-const reopen3dBtn = document.getElementById('reopen-3d');
-const exit3dBtn = document.getElementById('exit-3d');
-let spatialController = null;
-
-async function launch3D(useHeadTracking) {
-  if (handCamOn) stopHandCam();
-  finishSteam(true);
-  statusEl.textContent = useHeadTracking
-    ? 'Loading 3D Gaussian Splat lounge and local head tracking…'
-    : 'Loading 3D Gaussian Splat lounge…';
-  try {
-    if (!spatialController) {
-      const mod = await import('./spatial-lounge.js?v=20261226a');
-      spatialController = await mod.createSpatialLounge({
-        hero: section,
-        stage: document.getElementById('splat-stage'),
-        canvas: document.getElementById('splat-canvas'),
-        video: document.getElementById('cam'),
-        modeLabel: document.getElementById('spatial-mode-label'),
-        toggleCamBtn: document.getElementById('toggle-head-cam'),
-        statusEl
-      });
+function trackHand(session) {
+  if (camState !== 'on' || session !== camSession) return;
+  if (video.readyState >= 2 && handLandmarker) {
+    const res = handLandmarker.detectForVideo(video, performance.now());
+    const hand = res.landmarks && res.landmarks[0];
+    if (hand && hand[9]) {
+      const palm = hand[9];
+      const x = (1 - palm.x) * W;
+      const y = palm.y * H;
+      if (!cleared) wipe(x, y, 1.5);
+      if (dot) {
+        dot.style.transform = `translate(${x}px, ${y}px)`;
+        dot.hidden = false;
+      }
+    } else {
+      last = null;
+      if (dot) dot.hidden = true;
     }
-    await spatialController.start({ headTracking: useHeadTracking });
-    promptCard.hidden = true;
-    controlsCard.hidden = false;
-    reopen3dBtn.hidden = true;
-    exit3dBtn.focus();
-  } catch (err) {
-    statusEl.textContent = '3D view could not start on this device. You can continue in classic 2D.';
   }
+  camRafId = requestAnimationFrame(() => trackHand(session));
 }
 
-enterHeadBtn.addEventListener('click', () => launch3D(true));
-enterPointerBtn.addEventListener('click', () => launch3D(false));
-
-dismiss3dBtn.addEventListener('click', () => {
-  promptCard.hidden = true;
-  reopen3dBtn.hidden = false;
-  reopen3dBtn.focus();
+handBtn.addEventListener('click', () => {
+  if (camState === 'off') startCam();
+  else stopCam();
 });
 
-reopen3dBtn.addEventListener('click', () => {
-  promptCard.hidden = false;
-  reopen3dBtn.hidden = true;
-  enterHeadBtn.focus();
-});
-
-exit3dBtn.addEventListener('click', () => {
-  if (spatialController) spatialController.stop();
-  controlsCard.hidden = true;
-  reopen3dBtn.hidden = false;
-  reopen3dBtn.focus();
+// Always release camera if user switches tabs or leaves the page
+window.addEventListener('pagehide', () => { if (camState !== 'off') stopCam(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && camState !== 'off') stopCam();
 });
 
 // ---------- Live Open / Closed Status (America/New_York) ----------
@@ -387,10 +428,11 @@ async function start() {
     section.classList.add('is-clear');
     hint.textContent = 'Reduced motion active — mirror starts clear.';
     clearBtn.hidden = true;
+    if (refogBtn) refogBtn.hidden = false;
     return;
   }
   buildFog();
-  requestAnimationFrame(frame);
+  fogRafId = requestAnimationFrame(frame);
   setTimeout(demoWipe, 850);
 }
 

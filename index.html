@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">                          <!-- warm up the font host -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>                 <!-- and the font files -->
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"> <!-- characterful grotesque for headings, very readable body -->
-  <link rel="stylesheet" href="styles.css?v=20261226a">                                        <!-- all styles live here -->
+  <link rel="stylesheet" href="styles.css?v=20261226b">                                        <!-- all styles live here -->
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BarberShop","name":"Lookin' Sharp Men's Haircut Lounge", "description": "Men's and boys' haircuts at 153 Temple Hill Rd, New Windsor, NY. Every cut comes with a drink, a scalp massage and a hot towel. Book online.", "image": "https://sharp.guerz.lol/images/og.jpg", "url": "https://sharp.guerz.lol/","telephone":"+1-845-391-8002","address":{"@type":"PostalAddress","streetAddress":"153 Temple Hill Rd","addressLocality":"New Windsor","addressRegion":"NY","postalCode":"12553","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":41.4576272,"longitude":-74.0602869},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Friday"],"opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"15:00"}]}
   </script>                                                                            <!-- business details for search engines -->
@@ -53,12 +53,9 @@
 
   <main id="main" tabindex="-1">
     <!-- HERO: a mirror fogged by the hot towel; wipe it clear -->
-    <section class="mirror" id="hero-stage" aria-labelledby="hero-title" data-splat-mode="procedural">
+    <section class="mirror" aria-labelledby="hero-title">
       <div class="mirror-clear" id="mirror-clear">
         <img src="images/mirror-wall.webp" alt="" width="1600" height="900">
-        <div class="splat-stage" id="splat-stage" hidden aria-hidden="true">
-          <canvas id="splat-canvas" class="splat-canvas"></canvas>
-        </div>
         <div class="mirror-grid">
           <div class="mirror-words">
             <p class="kicker"><span class="mono-tag">41.4576° N, 74.0603° W</span><span aria-hidden="true">·</span><span>153 Temple Hill Rd, New Windsor</span></p>
@@ -75,40 +72,16 @@
             </ul>
           </div>
           <div class="hero-rail">
-            <section class="spatial-prompt" id="spatial-prompt" aria-labelledby="spatial-prompt-title">
-              <p class="mono-eyebrow">Optional · Spatial 3D Lounge</p>
-              <h2 id="spatial-prompt-title" class="spatial-title">Want the full 3D experience?</h2>
-              <p class="spatial-copy">Step into a live 3D Gaussian Splat mirror view that shifts with your head movement. <strong>No data is collected from your camera</strong>—video stays 100% on your device and is never recorded or uploaded.</p>
-              <div class="spatial-actions">
-                <button type="button" class="btn btn-euc" id="enter-3d-head" aria-pressed="false">Enter 3D + Head Tracking</button>
-                <button type="button" class="btn btn-glass" id="enter-3d-pointer" aria-pressed="false">3D without camera</button>
-                <button type="button" class="btn btn-quiet" id="dismiss-3d">Stay in 2D</button>
-              </div>
-              <p class="spatial-status" id="spatial-status" role="status" aria-live="polite"></p>
-            </section>
-            <section class="spatial-controls" id="spatial-controls" aria-label="3D view controls" hidden>
-              <div class="spatial-controls-head">
-                <p class="mono-eyebrow" id="spatial-mode-label">3D Gaussian Splat Active</p>
-                <button type="button" class="btn btn-quiet" id="exit-3d">Exit 3D</button>
-              </div>
-              <p class="spatial-privacy-note">Camera processing is 100% local on your device. No data is collected, stored, or sent.</p>
-              <div class="spatial-pad" role="group" aria-label="Camera angle controls (keyboard alternative to head tracking)">
-                <button type="button" class="btn btn-glass btn-sm" data-tilt="left" aria-label="Pan 3D view left">← Left</button>
-                <button type="button" class="btn btn-glass btn-sm" data-tilt="up" aria-label="Tilt 3D view up">↑ Up</button>
-                <button type="button" class="btn btn-glass btn-sm" data-tilt="down" aria-label="Tilt 3D view down">↓ Down</button>
-                <button type="button" class="btn btn-glass btn-sm" data-tilt="right" aria-label="Pan 3D view right">Right →</button>
-                <button type="button" class="btn btn-glass btn-sm" data-tilt="reset">Reset view</button>
-                <button type="button" class="btn btn-glass btn-sm" id="toggle-head-cam" aria-pressed="false">Turn camera on</button>
-              </div>
-            </section>
-            <div class="mirror-ui" id="mirror-ui">
+            <section class="mirror-ui" id="mirror-ui" aria-label="Steamed mirror controls">
+              <p class="mono-eyebrow">Interactive Mirror · Hot-Towel Steam</p>
               <p class="wipe-hint" id="wipe-hint" role="status" aria-live="polite">Fresh off the hot towel. Wipe the mirror.</p>
+              <p class="privacy-note">Drag across the glass, or wave your hand using your camera. <strong>No data is collected from your camera</strong>—video stays 100% on your device and turns off immediately when you click off.</p>
               <div class="mirror-ui-btns">
-                <button type="button" class="btn btn-glass btn-sm" id="hand-on" aria-pressed="false">Wipe with hand</button>
+                <button type="button" class="btn btn-euc btn-sm" id="hand-on" aria-pressed="false">Wipe with my hand</button>
                 <button type="button" class="btn btn-glass btn-sm" id="clear-all">Clear steam</button>
-                <button type="button" class="btn btn-glass btn-sm" id="reopen-3d" hidden>3D experience</button>
+                <button type="button" class="btn btn-glass btn-sm" id="refog-mirror" hidden>Re-fog mirror</button>
               </div>
-            </div>
+            </section>
           </div>
         </div>
       </div>
@@ -219,6 +192,6 @@
   </footer>
 
   <video id="cam" playsinline muted aria-hidden="true" tabindex="-1"></video>                                          <!-- camera feed, hidden -->
-  <script type="module" src="js/mirror.js?v=20261226a"></script>                              <!-- the fogged mirror -->
+  <script type="module" src="js/mirror.js?v=20261226b"></script>                              <!-- the fogged mirror -->
 </body>
 </html>
